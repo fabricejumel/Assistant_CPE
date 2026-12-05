@@ -1,0 +1,281 @@
+[global_config]
+[keybindings]
+[profiles]
+  [[default]]
+    font = Monospace 10
+    scrollback_lines = 5000
+[layouts]
+  [[default]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+    [[[child1]]]
+      type = Terminal
+      parent = window0
+      profile = default
+  [[photobooth]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+      position = 0:1280
+      size = 1080, 640
+    [[[hpaned0]]]
+      type = HPaned
+      parent = window0
+      ratio = 0.45
+    [[[vpaned0]]]
+      type = VPaned
+      parent = hpaned0
+      order = 0
+      ratio = 0.333
+    [[[terminal1]]]
+      type = Terminal
+      parent = vpaned0
+      order = 0
+      command = 'bash -c "cd ~/wp_comfyui && source venv_comfyUI/bin/activate && cd ~/wp_comfyui/ComfyUI && python main.py --listen 0.0.0.0; bash"'
+      title = ComfyUI Server
+    [[[vpaned1]]]
+      type = VPaned
+      parent = vpaned0
+      order = 1
+      ratio = 0.5
+    [[[terminal2]]]
+      type = Terminal
+      parent = vpaned1
+      order = 0
+      command = 'bash -c "sleep 3 && cd ~/wp_photobooth && source venv_photobooth_venv/bin/activate &&  python A1111_comfyui_proxy_v3.py; bash"'
+      title = Proxy A1111
+    [[[terminal3]]]
+      type = Terminal
+      parent = vpaned1
+      order = 1
+      command = 'bash -c "sleep 5 && cd ~/wp_photobooth && source venv_photobooth_venv/bin/activate && python CPE_FINAL_Photobooth_scn.py; bash"'
+      title = Photobooth
+    [[[terminal4]]]
+      type = Terminal
+      parent = hpaned0
+      order = 1
+      command = 'bash -c "sleep 2 && nvtop; bash"'
+      title = nvtop GPU
+  [[pb40]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+      size = 1600, 900
+    [[[hpaned0]]]
+      type = HPaned
+      parent = window0
+      ratio = 0.62
+    [[[vpaned0]]]
+      type = VPaned
+      parent = hpaned0
+      order = 0
+      ratio = 0.5
+    [[[terminal1]]]
+      type = Terminal
+      parent = vpaned0
+      order = 0
+      command = 'bash -c "cd ~/rl/Photobooth && env -u PYTHONPATH ~/.local/bin/uv run photobooth; bash"'
+      title = Backend (:8080)
+    [[[terminal2]]]
+      type = Terminal
+      parent = vpaned0
+      order = 1
+      command = 'bash -c "~/rl/Photobooth/scripts/kiosk-firefox.sh; bash"'
+      title = Kiosque Firefox (:8080)
+    [[[terminal3]]]
+      type = Terminal
+      parent = hpaned0
+      order = 1
+      command = 'bash -c "nvtop; bash"'
+      title = Perfs GPU (nvtop)
+  [[New Layout]]
+    [[[child0]]]
+      type = Window
+      parent = ""
+      order = 0
+      position = 178:186
+      maximised = False
+      fullscreen = False
+      size = 814, 548
+      title = astro@thor1: ~/wp_photobooth
+      last_active_term = f9424d0d-4e31-4e03-ae45-5c0707e5943f
+      last_active_window = False
+    [[[terminal1]]]
+      type = Terminal
+      parent = child0
+      order = 0
+      profile = default
+      uuid = f9424d0d-4e31-4e03-ae45-5c0707e5943f
+    [[[child2]]]
+      type = Window
+      parent = ""
+      order = 0
+      position = 66:32
+      maximised = True
+      fullscreen = False
+      size = 1854, 1011
+      title = astro@thor1: ~/rl/Photobooth
+      last_active_term = e59fabb4-4228-49e9-9e8e-37e53fd91a10
+      last_active_window = False
+    [[[terminal3]]]
+      type = Terminal
+      parent = child2
+      order = 0
+      profile = default
+      uuid = e59fabb4-4228-49e9-9e8e-37e53fd91a10
+    [[[child4]]]
+      type = Window
+      parent = ""
+      order = 0
+      position = 166:132
+      maximised = False
+      fullscreen = False
+      size = 814, 511
+      title = astro@thor1: ~
+      last_active_term = 4fd8d23b-7f05-480d-b456-783deaa92e6f
+      last_active_window = True
+    [[[terminal5]]]
+      type = Terminal
+      parent = child4
+      order = 0
+      profile = default
+      uuid = 4fd8d23b-7f05-480d-b456-783deaa92e6f
+  [[photobooth_fds]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+      position = 0:1280
+      size = 1080, 640
+    [[[hpaned0]]]
+      type = HPaned
+      parent = window0
+      ratio = 0.45
+    [[[vpaned0]]]
+      type = VPaned
+      parent = hpaned0
+      order = 0
+      ratio = 0.333
+    [[[terminal1]]]
+      type = Terminal
+      parent = vpaned0
+      order = 0
+      command = 'bash -c "cd ~/wp_comfyui && source venv_comfyUI/bin/activate && cd ~/wp_comfyui/ComfyUI && python main.py --listen 0.0.0.0; bash"'
+      title = ComfyUI Server
+    [[[vpaned1]]]
+      type = VPaned
+      parent = vpaned0
+      order = 1
+      ratio = 0.5
+    [[[terminal2]]]
+      type = Terminal
+      parent = vpaned1
+      order = 0
+      command = 'bash -c "sleep 3 && cd ~/wp_photobooth && source venv_photobooth_venv/bin/activate && python A1111_comfyui_proxy_v3.py; bash"'
+      title = Proxy A1111
+    [[[terminal3]]]
+      type = Terminal
+      parent = vpaned1
+      order = 1
+      command = 'bash -c "sleep 5 && cd ~/wp_photobooth && source venv_photobooth_venv/bin/activate && python CPE_FDS2026_Photobooth_scn.py; bash"'
+      title = Photobooth FDS
+    [[[terminal4]]]
+      type = Terminal
+      parent = hpaned0
+      order = 1
+      command = 'bash -c "sleep 2 && nvtop; bash"'
+      title = nvtop GPU
+  [[perso_demo_fju]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+      size = 1600, 900
+    [[[vpaned0]]]
+      type = VPaned
+      parent = window0
+      ratio = 0.65
+    [[[hpaned0]]]
+      type = HPaned
+      parent = vpaned0
+      order = 0
+      ratio = 0.5
+    [[[terminal1]]]
+      type = Terminal
+      parent = hpaned0
+      order = 0
+      command = 'bash -c "cd ~/emotion_src/tf_emotion && source ../venv_emotion/bin/activate && python main.py; bash"'
+      title = Emotion (--device 1)
+    [[[terminal2]]]
+      type = Terminal
+      parent = hpaned0
+      order = 1
+      command = 'bash -c "cd ~/darknet_src/darknet && python3 src-python/darknet_video.py --input 2 --weights yolov4-tiny.weights --data_file cfg/coco.data --config_file cfg/yolov4-tiny.cfg; bash"'
+      title = Darknet YOLOv4-tiny (--input 2)
+    [[[terminal3]]]
+      type = Terminal
+      parent = vpaned0
+      order = 1
+      command = 'bash -c "cd ~/dev && source venv/bin/activate && python dontsleep.py; bash"'
+      title = DontSleep
+  [[demo-cpe]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+      size = 1920, 1080
+    [[[hpane_main]]]
+      type = HPaned
+      parent = window0
+      position = 960
+    [[[vpane_left]]]
+      type = VPaned
+      parent = hpane_main
+      position = 360
+    [[[hpane_left_bottom]]]
+      type = HPaned
+      parent = vpane_left
+      position = 480
+    [[[t1_assistant]]]
+      type = Terminal
+      parent = vpane_left
+      profile = default
+      directory = /home/astro/wp_assistant/Assistant_CPE
+      command = "bash -lc 'source /home/astro/wp_assistant/Assistant_CPE/venv/bin/activate && python assitant_gold_cpe_hal_6.py; exec bash'"
+    [[[t2_ollama_serve]]]
+      type = Terminal
+      parent = hpane_left_bottom
+      profile = default
+      directory = /home/astro
+      command = "bash -lc 'ollama serve; exec bash'"
+    [[[t3_ollama_run]]]
+      type = Terminal
+      parent = hpane_left_bottom
+      profile = default
+      directory = /home/astro
+      command = "bash -lc 'sleep 3 && ollama run qwen2.5:7b-instruct; exec bash'"
+    [[[vpane_right]]]
+      type = VPaned
+      parent = hpane_main
+      position = 360
+    [[[vpane_right_bottom]]]
+      type = VPaned
+      parent = vpane_right
+      position = 360
+    [[[t4_avatar_docker]]]
+      type = Terminal
+      parent = vpane_right
+      profile = default
+      directory = /home/astro/wp_avatar/avatar-jumel/avatar-microservice
+      command = "bash -lc 'docker-compose up; exec bash'"
+    [[[t5_chrome_grid]]]
+      type = Terminal
+      parent = vpane_right_bottom
+      profile = default
+      directory = /home/astro/wp_assistant/Assistant_CPE
+      command = "bash -lc '/home/astro/wp_assistant/Assistant_CPE/launch_chrome_demo.sh; exec bash'"
+    [[[t6_emotion]]]
+      type = Terminal
+      parent = vpane_right_bottom
+      profile = default
+      directory = /home/astro/emotion_src/tf_emotion
+      command = "bash -lc 'source /home/astro/emotion_src/venv_emotion/bin/activate && python main.py --source 2; exec bash'"
+[plugins]
